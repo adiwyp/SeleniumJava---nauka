@@ -17,7 +17,7 @@ public class XpathCSSselector {
     }
 
     @Test
-    void Test() {
+    void FirstTest() {
         driver.navigate().to("https://przyklady.javastart.pl/jpetstore/actions/Catalog.action");
         driver.findElement(By.xpath("//div[@id='../images/logo-topbar.gif']")); // 1
         // driver.findElement(By.cssSelector("img[src='../images/logo-topbar.gif']")); //1
@@ -39,10 +39,24 @@ public class XpathCSSselector {
         driver.findElement(By.xpath("//img[@src='../images/splash.gif']")); //17
         driver.findElement(By.xpath("//a[@href='http://www.mybatis.org']")); // 18
     }
+
+    @Test
+    void SecondTest(){
+        driver.navigate().to("https://przyklady.javastart.pl/jpetstore/actions/Account.action?newAccountForm=");
+        driver.findElement(By.name("username")).sendKeys("JanKowalski123"); //1
+        driver.findElement(By.name("password")).sendKeys("1234567890"); //2
+        driver.findElement(By.name("repeatedPassword")).sendKeys("1234567890"); //3
+        driver.findElement(By.name("account.languagePreference")); //4
+        driver.findElement(By.name("account.favouriteCategoryId")); //5
+        driver.findElement(By.name("account.listOption")).click(); //6
+        driver.findElement(By.name("account.bannerOption")).click(); //7
+        driver.findElement(By.name("newAccount")); //8
+
+
+    }
         @AfterMethod
         void AfterTest() {
-            driver.close();
-            driver.quit();
+         driver.quit();
         }
 
 
